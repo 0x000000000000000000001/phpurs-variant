@@ -2,7 +2,7 @@
 
 $exports = [];
 
-$_onImpl = function ($reflect, $p, $f, $g, $r) use (&$_onImpl) {
+$_onImpl = function ($reflect, $p, $f, $g, $r) {
     $tag = $reflect($p);
     if ($r->type === $tag) {
         return $f($r->value);
