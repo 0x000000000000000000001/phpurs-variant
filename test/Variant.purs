@@ -100,16 +100,16 @@ test = do
   let
     overSome' ∷ Variant TestVariants → Variant TestVariants'
     overSome' = overSome
-      { foo: \a → show a
-      , baz: \a → show a
+      { foo: \(a ∷ Int) → show a
+      , baz: \(a ∷ Boolean) → show a
       } expand
 
     over' ∷ forall r.
       Variant ( foo ∷ Int, baz ∷ Boolean | r ) →
       Variant ( foo ∷ String, baz ∷ String | r )
     over' = over
-      { foo: \a → show a
-      , baz: \a → show a
+      { foo: \(a ∷ Int) → show a
+      , baz: \(a ∷ Boolean) → show a
       }
 
     onMatch' ∷ Variant TestVariants' → String
