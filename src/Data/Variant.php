@@ -1,15 +1,13 @@
 <?php
+declare(strict_types=1);
 
-$exports = [];
+namespace Data\Variant;
 
-$_onImpl = function ($reflect, $p, $f, $g, $r) {
+function onImpl(callable $reflect, mixed $p, callable $f, callable $g, object $r): mixed
+{
     $tag = $reflect($p);
     if ($r->type === $tag) {
         return $f($r->value);
     }
     return $g($r);
-};
-
-$exports['onImpl'] = $_onImpl;
-
-return $exports;
+}
